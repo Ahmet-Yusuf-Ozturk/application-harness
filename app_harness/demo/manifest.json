@@ -1,0 +1,12 @@
+{
+  "name": "notes-api",
+  "goal": "Build a small notes application using only Python's standard library. notes.py must expose create_note(db_path, text) returning {id, text} and list_notes(db_path, query=None) returning notes in ID order. Persist to SQLite, reject blank text, and support case-insensitive whole-word search. server.py must expose make_server(db_path, host='127.0.0.1', port=0), returning a ThreadingHTTPServer. GET /health returns {status: 'ok'}, POST /notes with JSON {text: '...'} returns a created note with HTTP 201, GET /notes returns a JSON list, GET /notes?q=meeting filters notes, invalid input returns 400, and unknown routes return 404. server.py must also be runnable with --port and --db arguments. No external dependencies. Keep all persistent data at the explicitly provided db_path.",
+  "allowed_paths": ["notes.py", "server.py"],
+  "check_ids": ["storage", "api"],
+  "verifier_script": "verify.py",
+  "worker_timeout_seconds": 120,
+  "check_timeout_seconds": 30,
+  "max_run_seconds": 900,
+  "max_jobs": 8,
+  "context_char_limit": 14000
+}

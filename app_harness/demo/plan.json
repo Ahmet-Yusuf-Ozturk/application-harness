@@ -1,0 +1,21 @@
+{
+  "summary": "Implement persistent searchable notes, then expose the same behavior through an HTTP API.",
+  "tasks": [
+    {
+      "id": "storage",
+      "goal": "Implement notes.py with create_note(db_path, text) and list_notes(db_path, query=None). Use SQLite persistence. Return dictionaries with integer id and original text. Reject blank text with ValueError. Search is case-insensitive whole-word matching, not a hardcoded example or substring match. Keep results in insertion order. Use only the standard library.",
+      "allowed_paths": ["notes.py"],
+      "depends_on": [],
+      "check_ids": ["storage"],
+      "max_attempts": 3
+    },
+    {
+      "id": "api",
+      "goal": "Implement server.py using the accepted notes.py interface. Provide make_server(db_path, host='127.0.0.1', port=0) returning ThreadingHTTPServer. Implement GET /health, GET /notes, GET /notes?q=word, and POST /notes. Created notes use 201, invalid text/JSON uses 400, unknown paths use 404. Return JSON. Add a CLI with --port (default 8080) and --db (default notes.sqlite3). Importing the module must not start the server. No external dependencies.",
+      "allowed_paths": ["server.py"],
+      "depends_on": ["storage"],
+      "check_ids": ["api"],
+      "max_attempts": 3
+    }
+  ]
+}

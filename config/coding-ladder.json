@@ -1,0 +1,22 @@
+{
+  "tiers": [
+    {
+      "model": "gpt-4.1",
+      "attempts": 1,
+      "max_output_tokens": 4096,
+      "input_usd_per_million": 2.0,
+      "output_usd_per_million": 8.0,
+      "reasoning_effort": null
+    },
+    {
+      "model": "gpt-6-astra",
+      "attempts": 1,
+      "max_output_tokens": 8192,
+      "input_usd_per_million": 10.0,
+      "output_usd_per_million": 50.0,
+      "reasoning_effort": "medium"
+    }
+  ],
+  "max_cloud_calls": 4,
+  "max_reserved_usd": 2.0
+}
